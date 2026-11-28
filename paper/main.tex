@@ -173,7 +173,7 @@ $A(a,y)$ lies inside $\overline{B}\bigl(y,\frac{q}{1-q}\|y-a\|\bigr)$ and touche
 same point satisfies $\|p-a\|\ge\|y-a\|/(1+q)$ by the triangle inequality (Corollary~B). For $0<q<1/2$ the constant
 $1/(1+q)$ exceeds $(1-2q)/(1-q)$ by $2q^2/(1-q^2)$; for $1/2\le q<1$, where the result of Arutyunov and Gel'man does
 not apply, it is the constant of Saint Raymond's Theorem~10 \cite{SR94}, discussed above.
-The result of Arutyunov and Gel'man holds in every complete metric space, where it needs $q<1/2$. Saint Raymond's example of a $\tfrac12$-Lipschitz map with compact values on a closed subset of $L^1$, with a
+The restriction $q<1/2$ in their result cannot be dropped. Saint Raymond's example of a $\tfrac12$-Lipschitz map with compact values on a closed subset of $L^1$, with a
 single fixed point $x_0$ and $F(x_0)$ not a singleton \cite[Example~3]{SR94} (see also \cite[Example~1]{AG15}), shows
 that $q<1/2$ cannot be replaced by $q=1/2$ even on a closed nonconvex subset of a Banach space; on a closed convex subset of a Banach space Saint Raymond's Theorem~7 \cite{SR94}, quoted above, needs no
 restriction on $q$. Saint Raymond's later papers treat nonexpansive
@@ -619,7 +619,7 @@ Theorem~\ref{thm:main} therefore needs compact values everywhere, not only at th
 \section{A path from an observation to a fixed point}\label{sec:path}
 
 The fixed point of Theorem~\ref{thm:main} can be reached from the observation without leaving the graph. We first
-show how to follow a Lipschitz family of compact sets along an interval; the proof is included for completeness.
+show how to follow a Lipschitz family of compact sets along an interval.
 
 \begin{lemma}\label{lem:selection}
 Let $K$ map $[0,1]$ to nonempty compact subsets of $H$ with $d_H(K(s),K(t))\le L|s-t|$. For every $s_0\in K(0)$ there is
@@ -701,15 +701,16 @@ These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
 In November 2026 Codex agents (OpenAI, GPT-6.2) proposed the transformation of Lemma~\ref{lem:identity} and
-Theorem~\ref{thm:transform}, Theorem~\ref{thm:main} and the bounds of Section~\ref{sec:consequences}, with proofs.
+Theorem~\ref{thm:transform}, Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}, the bounds of
+Section~\ref{sec:consequences}, and Theorems~\ref{thm:closed} and~\ref{thm:path}, with proofs.
 Claude Opus~5.5 (Anthropic), working in Claude Code, checked the proofs and wrote the paper, and a second Claude agent
 refereed the manuscript. The author directed the work and is responsible for the content of the paper and for
 decisions concerning its dissemination.
 
 The fixed point theorem for set-valued contractions is due to Nadler~\cite{Nadler} and Covitz and
-Nadler~\cite{CovitzNadler}; the bounds on the size of the fixed set that this paper extends are due to Saint
-Raymond~\cite{SR91,SR94} and to Arutyunov and Gel'man~\cite{AG15}; the proof of Theorem~\ref{thm:transform} uses
-Ekeland's variational principle~\cite{Ekeland}. These results are theirs.
+Nadler~\cite{CovitzNadler}. The earlier bounds on the size of the fixed set are due to Saint Raymond~\cite{SR91,SR94}
+and to Arutyunov and Gel'man~\cite{AG15}. The proof of Theorem~\ref{thm:transform} uses Ekeland's variational
+principle~\cite{Ekeland}. These results are theirs.
 
 \section*{Data availability}
 No data or code were generated or analysed in this work.
