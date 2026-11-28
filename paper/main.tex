@@ -1,0 +1,830 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,longtable}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{corollaryB}{Corollary B}
+\newtheorem*{corollaryC}{Corollary C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ex}{\operatorname{e}}
+\newcommand{\gph}{\operatorname{gph}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Fixed points near an observed value]{Fixed points of set-valued contractions near an observed value}
+\author{Yitzchak Shmalo}
+\date{28 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\subjclass[2020]{47H10, 47H04, 54C60, 49J53}
+\keywords{set-valued contraction, fixed point set, Hausdorff distance, Hilbert space, Nadler's theorem}
+
+\begin{abstract}
+A set-valued contraction with compact values on a closed convex subset of a Hilbert space keeps, at each of its
+values, the inequality that a single-valued contraction has at its fixed point: if $y\in F(v)$, some fixed point $p$
+satisfies $\|p-y\|\le q\|p-v\|$, where $q<1$ is the contraction constant. This places $p$ in an explicit ball, and every
+point of the ball that lies in the domain can occur. At a fixed point $a$ it gives a fixed point at distance at least $\|y-a\|/(1+q)$ from $a$,
+and a fixed set of diameter at least $\diam F(a)/(1+2q)$; both constants are sharp, the second in dimension at least
+two. The first bound was known for
+convex values in finite dimension, by a theorem of Saint Raymond. For closed values that are not compact the ball can
+be missed, while the radial bound still holds.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A set-valued map $F$ from a metric space to its nonempty closed subsets is a \emph{$q$-contraction} if the Hausdorff
+distance between $F(x)$ and $F(z)$ is at most $q$ times the distance between $x$ and $z$, for a fixed $q<1$. Nadler
+proved in 1969 that such a map on a complete metric space, with closed and bounded values, has a fixed point, that is,
+a point $x$ with $x\in F(x)$ \cite[Theorem~5]{Nadler}; Covitz and Nadler extended the result to generalized metric
+spaces \cite{CovitzNadler}, which covers closed values that need not be bounded. Unlike a
+single-valued contraction, a set-valued contraction usually has many fixed points, and it is natural to ask what the
+set $\Fix F$ of all of them looks like. Ricceri showed that for closed convex values in a Banach space the fixed set is
+a retract of the domain, in particular connected \cite{Ricceri}. Saint Raymond studied which properties of the values
+pass to the fixed set \cite{SR94}: compact values give a compact fixed set, while compact connected values in the plane
+can give a disconnected fixed set.
+
+We study a quantitative property of the fixed set from the same paper. Suppose that $a$ is a fixed point of $F$ and
+that $F(a)$ contains a point $y\ne a$. How far from $a$ must the other fixed points reach? Saint Raymond proved that in
+a Banach space, on a closed convex domain and with closed values, $\sup\{\|x-a\|:x\in\Fix F\}\ge(1-q)\|y-a\|$
+\cite[Theorem~7]{SR94}, and deduced that $\diam\Fix F\ge \tfrac{1-q}{2}\diam F(a)$
+\cite[Theorem~8]{SR94}. He then remarked that the bound $1-q$ ``is probably not the best one'' \cite[p.~564]{SR94}, and
+proved that in a finite-dimensional normed space, for closed \emph{convex} values, the constant improves to $1/(1+q)$,
+which is attained by an interval-valued map on the real line \cite[Theorem~10]{SR94}. His proof uses a continuous
+selection, and he noted that it needs both the finite dimension and the convexity of the values.
+
+We prove that in a Hilbert space neither assumption is needed. The result comes from a statement that holds at every
+point of the graph, not only at fixed points.
+
+\begin{theoremA}[Theorem~\ref{thm:main}]
+Let $H$ be a real Hilbert space, let $C\subseteq H$ be nonempty, closed and convex, and let $F$ map $C$ to nonempty
+compact subsets of $C$ with $d_H(F(x),F(z))\le q\|x-z\|$ for all $x,z\in C$, where $0\le q<1$. Then for every $v\in C$
+and every $y\in F(v)$ there is a fixed point $p$ of $F$ with
+\begin{equation}\label{eq:main}
+\|p-y\|\le q\,\|p-v\|.
+\end{equation}
+\end{theoremA}
+
+In words: wherever we look at the graph of $F$, the observed value $y$ is at least as close to some fixed point as
+$q$ times the distance from that fixed point to the input $v$. For a single-valued contraction $f$ this is the familiar
+inequality $\|p-f(v)\|=\|f(p)-f(v)\|\le q\|p-v\|$ for the unique fixed point $p$. Theorem~A says that a set-valued
+contraction in Hilbert space keeps this inequality at each of its values separately, although different values may be
+served by different fixed points.
+
+Inequality~\eqref{eq:main} describes a ball. Squaring it and completing the square shows that it holds exactly when
+$p$ lies in the closed ball
+\begin{equation}\label{eq:ball}
+A(v,y)=\overline{B}\Bigl(\frac{y-q^2v}{1-q^2},\ \frac{q\|y-v\|}{1-q^2}\Bigr)
+\end{equation}
+(Lemma~\ref{lem:ball}), where $\overline{B}(c,R)$ is the closed ball with centre $c$ and radius $R$. In the plane
+this is the disc of Apollonius for the ratio $q$ and the two points $y$ and $v$.
+Every point of $C\cap A(v,y)$ is the unique fixed point of some single-valued contraction that takes the value $y$ at
+$v$ (Proposition~\ref{prop:sharp}), so Theorem~A cannot be improved. Figure~\ref{fig:ball} shows the ball for $q=\tfrac12$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[->,gray] (-0.6,0) -- (6.8,0);
+\fill[gray!15] (4,0) circle (2);
+\draw (4,0) circle (2);
+\fill (0,0) circle (1.6pt) node[below] {$v$};
+\fill (3,0) circle (1.6pt) node[below] {$y$};
+\fill (4,0) circle (1.2pt) node[below] {$c$};
+\fill (5,1.732) circle (1.6pt) node[above right] {$p$};
+\draw[dashed] (0,0) -- (5,1.732);
+\draw[thick] (3,0) -- (5,1.732);
+\node[above left] at (1.0,0.35) {$\|p-v\|$};
+\node[right] at (4.15,0.75) {$\|p-y\|$};
+\end{tikzpicture}
+\caption{The ball $A(v,y)$ of \eqref{eq:ball} for $q=\tfrac12$, $v=0$, $y=3$ in the plane: centre $c=(y-q^2v)/(1-q^2)=4$, radius $2$. A point $p$ on its boundary has $\|p-y\|=\tfrac12\|p-v\|$; inside the ball $\|p-y\|<\tfrac12\|p-v\|$. Theorem~A puts a fixed point in the shaded disc.}
+\label{fig:ball}
+\end{figure}
+
+At a fixed point $v=a$ the ball $A(a,y)$ lies outside the open ball of radius $\|y-a\|/(1+q)$ about $a$, and this
+gives the two size bounds.
+
+\begin{corollaryB}[Corollary~\ref{cor:radius}]
+Under the hypotheses of Theorem~A, if $a\in\Fix F$ and $y\in F(a)$, there is a fixed point $p$ with
+$\|p-a\|\ge\|y-a\|/(1+q)$. The constant $1/(1+q)$ is sharp.
+\end{corollaryB}
+
+\begin{corollaryC}[Corollaries~\ref{cor:diam} and~\ref{cor:line}]
+Under the hypotheses of Theorem~A, if $a\in\Fix F$, then $\diam\Fix F\ge\diam F(a)/(1+2q)$. If $\dim H\ge 2$ the
+constant $1/(1+2q)$ is sharp; if $\dim H=1$ the sharp constant is $1/(1+q)$.
+\end{corollaryC}
+
+In a Hilbert space, Corollary~B gives the constant $1/(1+q)$ of Saint Raymond's Theorem~10 \cite{SR94} for arbitrary compact
+values and in any dimension. Corollary~B also holds for closed values that are not compact
+(Theorem~\ref{thm:closed}); there the supremum in Saint Raymond's Theorem~7 \cite{SR94} is attained by a fixed point and is at
+least $\|y-a\|/(1+q)$. Theorem~A itself does not extend in this way: for closed bounded values in $\ell_2$ the ball $A(v,y)$ can
+contain no fixed point although fixed points come arbitrarily close to it (Example~\ref{ex:l2}).
+
+\subsection*{The idea of the proof}
+The key is a linear change of coordinates in $H\times H$,
+\[
+(x,y)\longmapsto (u,w)=(x-y,\ y-q^2x),
+\]
+applied to the graph of $F$. Points with $u=0$ correspond to fixed points. A direct computation (Lemma~\ref{lem:identity})
+shows that this map turns the inequality $\|\Delta y\|\le q\|\Delta x\|$ between two graph points into the same
+inequality $\|\Delta w\|\le q\|\Delta u\|$ in the new coordinates; this is where the inner product is used. We show
+that the transformed graph is again the graph of a $q$-contraction for the Hausdorff distance
+(Theorem~\ref{thm:transform}). Moving from the transformed image of $(v,y)$ to the fibre over $u=0$ at cost at most
+$q\|v-y\|$ then produces the fixed point of Theorem~A. The contraction property of the transformed graph is proved by
+minimizing a penalized distance over the graph, with Ekeland's variational principle \cite{Ekeland} in place of
+compactness in infinite dimension. The full argument is the proof of Theorem~\ref{thm:transform}, and
+Theorem~A is deduced from it in Section~\ref{sec:main}.
+
+\subsection*{Related work}
+How the fixed set depends on the map was studied by Markin \cite{Markin}, for
+contractions with closed convex values on a closed bounded subset of a Hilbert space, and by Lim \cite{Lim}, who
+studied the stability of fixed points of set-valued contractive maps. For translates $b+G$ of
+one map, Section~\ref{sec:consequences} gives a centred form of this dependence with constant $q/(1-q^2)$
+(Corollary~\ref{cor:translate}). Whether the fixed set has more than one point was studied by Saint Raymond: if $q<1/2$, $a$ is a fixed point and
+$y\in F(a)$, then for every $q'$ with $q<q'<1/2$ there is a fixed point $p$ with
+$\|p-a\|\ge\frac{1-2q'}{1-q'}\,\|y-a\|$ \cite[Th\'eor\`eme~2]{SR91}, as recalled in \cite[p.~561]{SR94}. The same paper treats the size of
+the fixed set in a Hilbert space: for a $q$-contraction with closed convex values on a closed convex set, if $a$ is a
+fixed point and $F(a)$ has dimension at least $k$, then the fixed set has Hausdorff dimension at least $k$
+\cite{SR91}. That result measures dimension, for convex values; the bounds here are metric and allow compact values
+that are not convex. Arutyunov and
+Gel'man prove in complete metric spaces that, if $q<1/2$, $a$ is a fixed point and $y\in F(a)$ with $y\ne a$, then for
+every $\varepsilon>0$ there is a fixed point $p\ne a$ with $d(p,y)\le\frac{q+\varepsilon}{1-q}\,d(y,a)$
+\cite[Section~5, property~1]{AG15}, so that $d(p,a)\ge\frac{1-2q-\varepsilon}{1-q}\,d(y,a)$. Under the hypotheses of
+Theorem~A, for every $q<1$ there is a fixed point $p$ with $\|p-y\|\le q\|p-a\|$, that is, $p\in A(a,y)$. Such a point
+satisfies $\|p-y\|\le\frac{q}{1-q}\|y-a\|$, which is the bound of Arutyunov and Gel'man with $\varepsilon=0$: the ball
+$A(a,y)$ lies inside $\overline{B}\bigl(y,\frac{q}{1-q}\|y-a\|\bigr)$ and touches its boundary at one point. The
+same point satisfies $\|p-a\|\ge\|y-a\|/(1+q)$ by the triangle inequality (Corollary~B). For $0<q<1/2$ the constant
+$1/(1+q)$ exceeds $(1-2q)/(1-q)$ by $2q^2/(1-q^2)$; for $1/2\le q<1$, where the result of Arutyunov and Gel'man does
+not apply, it is the constant of Saint Raymond's Theorem~10 \cite{SR94}, discussed above.
+The result of Arutyunov and Gel'man holds in every complete metric space, where it needs $q<1/2$. Saint Raymond's example of a $\tfrac12$-Lipschitz map with compact values on a closed subset of $L^1$, with a
+single fixed point $x_0$ and $F(x_0)$ not a singleton \cite[Example~3]{SR94} (see also \cite[Example~1]{AG15}), shows
+that $q<1/2$ cannot be replaced by $q=1/2$ even on a closed nonconvex subset of a Banach space; on a closed convex subset of a Banach space Saint Raymond's Theorem~7 \cite{SR94}, quoted above, needs no
+restriction on $q$. Saint Raymond's later papers treat nonexpansive
+maps, the case $q=1$ \cite{SR19,SR22}.
+
+\subsection*{Layout}
+The sections depend on one another as follows; each result in the right column uses the ones above it.
+
+\smallskip
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Section & content & main results\\ \midrule
+\ref{sec:prelim} & notation, Hausdorff distance, facts (F1)--(F4) & --\\
+\ref{sec:transform} & the graph transformation $\Phi$ & Lemma~\ref{lem:identity}, Theorem~\ref{thm:transform}\\
+\ref{sec:main} & fixed points near an observation & Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}\\
+\ref{sec:consequences} & radius, diameter, translates & Corollaries~\ref{cor:radius}--\ref{cor:translate}\\
+\ref{sec:closed} & closed values that are not compact & Theorem~\ref{thm:closed}, Example~\ref{ex:l2}\\
+\ref{sec:path} & a path in the graph to a fixed point & Theorem~\ref{thm:path}\\
+\ref{sec:open} & summary and open questions & --\\ \bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+A table of symbols is in Appendix~\ref{app:symbols}, before the references.
+
+\section{Notation and background}\label{sec:prelim}
+
+This section fixes the notation, defines the Hausdorff distance and set-valued contractions, and lists the four facts
+from the literature that the proofs use.
+
+Throughout, $H$ is a real Hilbert space with inner product $\langle\cdot,\cdot\rangle$ and norm $\|\cdot\|$, and
+$0\le q<1$. We write $\overline{B}(c,R)=\{x\in H:\|x-c\|\le R\}$ for the closed ball with centre $c$ and radius $R\ge0$.
+For $x\in H$ and nonempty $S\subseteq H$, the \emph{distance} from $x$ to $S$ is $\dist(x,S)=\inf_{s\in S}\|x-s\|$.
+The diameter of $S$ is $\diam S=\sup_{s,t\in S}\|s-t\|$. The
+set $C\subseteq H$ is always nonempty, closed and convex, and $P_C$ denotes the nearest-point projection onto $C$, which
+is well defined and satisfies $\|P_Cx-P_Cz\|\le\|x-z\|$ \cite[Chapters~3 and~4]{BauschkeCombettes}. On
+$H\times H$ we use the norm $\|(x,y)\|=(\|x\|^2+\|y\|^2)^{1/2}$.
+
+\begin{definition}[Hausdorff distance]\label{def:hausdorff}
+For nonempty sets $S,T\subseteq H$ the \emph{excess} of $S$ over $T$ is $\ex(S,T)=\sup_{s\in S}\dist(s,T)$, and the
+\emph{Hausdorff distance} is $d_H(S,T)=\max\{\ex(S,T),\ex(T,S)\}$, which may be $+\infty$ for unbounded sets.
+\end{definition}
+
+So $d_H(S,T)\le t$ means that every point of $S$ is within $t+\varepsilon$ of some point of $T$, and vice versa, for
+every $\varepsilon>0$. When $T$ is compact the infimum in $\dist(s,T)$ is attained and $\varepsilon$ can be dropped.
+For example, in $\R$ the intervals $[0,1]$ and $[0,3]$ are at Hausdorff distance $2$: every point of $[0,1]$ lies in
+$[0,3]$, so $\ex([0,1],[0,3])=0$, while the point $3$ is at distance $2$ from $[0,1]$.
+
+\begin{definition}[set-valued contraction, fixed set, graph]\label{def:contraction}
+Let $X\subseteq H$. A map $F$ from $X$ to the nonempty closed subsets of $X$ is a \emph{$q$-contraction} if
+$d_H(F(x),F(z))\le q\|x-z\|$ for all $x,z\in X$. Its \emph{fixed set} is $\Fix F=\{x\in X:x\in F(x)\}$ and its
+\emph{graph} is $\gph F=\{(x,y)\in X\times X: y\in F(x)\}$. A point $(v,y)$ of the graph will be named an
+\emph{observation}: $y$ is a value observed at the input $v$.
+\end{definition}
+
+For example, on $X=[0,2]\subseteq\R$ the map $F(x)=\{0,\ 1+\tfrac12-\tfrac12x\}$ is a $\tfrac12$-contraction: each of
+its two branches is $\tfrac12$-Lipschitz, and matching each point of $F(x)$ with the value of the same branch at $z$
+gives $d_H(F(x),F(z))\le\tfrac12|x-z|$. Its fixed set is $\{0,1\}$, and $(0,\tfrac32)$ is an observation.
+
+We use four facts from the literature; the first is proved here because it is one line.
+
+\begin{enumerate}
+\item[(F1)] \emph{Closed graph.} If $F$ is a $q$-contraction on a closed set $X$, then $\gph F$ is closed. Indeed, if
+$(x_n,y_n)\to(x,y)$ with $y_n\in F(x_n)$, then $\dist(y_n,F(x))\le q\|x_n-x\|\to0$, so $y$ lies in the closed set
+$F(x)$.
+\item[(F2)] \emph{Existence} (Nadler's fixed point theorem \cite[Theorem~5]{Nadler} for closed bounded values, and Covitz and
+Nadler \cite{CovitzNadler} for closed values). A $q$-contraction on a complete metric space has a fixed point.
+\item[(F3)] \emph{Compactness} (Saint Raymond \cite[Theorem~1]{SR94}). If a $q$-contraction on a complete metric space
+has compact values, its fixed set is compact.
+\item[(F4)] \emph{Ekeland's variational principle} \cite{Ekeland}, in the following weak form. Let $(M,d)$ be a
+complete metric space, $J:M\to\R$ continuous and bounded below, $z_0\in M$ and $\eta>0$. There is $z\in M$ with
+$J(z)\le J(z_0)$ and $J(z')\ge J(z)-\eta\, d(z',z)$ for all $z'\in M$.
+\end{enumerate}
+
+Fact (F4) says that a function bounded below has points that are minimizers up to a small linear tilt; in finite
+dimension one can use a true minimizer instead.
+
+\section{The graph transformation}\label{sec:transform}
+
+This section defines the change of coordinates and proves its two properties: it preserves the inequality
+$\|\Delta y\|\le q\|\Delta x\|$ between pairs of points, and it maps the graph of a $q$-contraction on $H$ to the graph
+of another $q$-contraction.
+
+\begin{definition}\label{def:transform}
+The \emph{graph transformation} is the linear map $\Phi:H\times H\to H\times H$ given by
+\[
+\Phi(x,y)=(x-y,\ y-q^2x).
+\]
+It is invertible, with inverse
+\begin{equation}\label{eq:inverse}
+\Phi^{-1}(u,w)=\Bigl(\frac{u+w}{1-q^2},\ \frac{w+q^2u}{1-q^2}\Bigr),
+\end{equation}
+as one checks by substituting $u=x-y$ and $w=y-q^2x$, which give $u+w=(1-q^2)x$ and $w+q^2u=(1-q^2)y$.
+\end{definition}
+
+The first coordinate $u=x-y$ measures how far a graph point is from being a fixed point; the second, $w=y-q^2x$, is
+the combination that makes the next identity work.
+
+\begin{lemma}\label{lem:identity}
+For all $\xi,\upsilon\in H$, writing $(\mu,\omega)=\Phi(\xi,\upsilon)$,
+\begin{equation}\label{eq:identity}
+\|\omega\|^2-q^2\|\mu\|^2=(1-q^2)\bigl(\|\upsilon\|^2-q^2\|\xi\|^2\bigr).
+\end{equation}
+In particular $\|\omega\|\le q\|\mu\|$ if and only if $\|\upsilon\|\le q\|\xi\|$.
+\end{lemma}
+
+\begin{proof}
+Expand both squared norms with the inner product:
+\begin{align*}
+\|\omega\|^2&=\|\upsilon-q^2\xi\|^2=\|\upsilon\|^2-2q^2\langle\upsilon,\xi\rangle+q^4\|\xi\|^2,\\
+q^2\|\mu\|^2&=q^2\|\xi-\upsilon\|^2=q^2\|\xi\|^2-2q^2\langle\upsilon,\xi\rangle+q^2\|\upsilon\|^2.
+\end{align*}
+The cross terms are equal, so the difference is
+$(1-q^2)\|\upsilon\|^2-(q^2-q^4)\|\xi\|^2$, which is the right-hand side of \eqref{eq:identity}. Since $1-q^2>0$, the
+two sides have the same sign.
+\end{proof}
+
+Applied to the differences $\xi=x-x'$ and $\upsilon=y-y'$ of two graph points, Lemma~\ref{lem:identity} says that
+$\Phi$ maps a pair with $\|y-y'\|\le q\|x-x'\|$ to a pair with the same property in the new coordinates. For a
+single-valued linear map $g$ with $\|g\|\le q$ it shows at once that the transformed map
+$(g-q^2I)(I-g)^{-1}$ also has norm at most $q$. The next theorem is the set-valued version, which needs more work
+because a graph point over a given $u$ is a fixed point of a translated map and has to be found.
+
+For a map $G$ from $H$ to its nonempty closed subsets define the \emph{transformed relation}
+\[
+T(u)=\{w\in H:(u,w)\in\Phi(\gph G)\},\qquad u\in H .
+\]
+Thus $w\in T(u)$ means that there is $(x,y)\in\gph G$ with $x-y=u$ and $y-q^2x=w$. Writing $x=y+u$, the condition
+$y\in G(x)$ becomes $x\in u+G(x)$, so by \eqref{eq:inverse}
+\begin{equation}\label{eq:fibre}
+T(u)=\{(1-q^2)x-u:\ x\in\Fix(u+G)\}.
+\end{equation}
+In particular $T(0)=(1-q^2)\Fix G$, and the fibre over $u$ is an affine image of the fixed set of the translated map
+$x\mapsto u+G(x)$.
+
+\begin{theorem}\label{thm:transform}
+Let $G$ map $H$ to nonempty closed subsets of $H$ and be a $q$-contraction, $0\le q<1$. Then every fibre $T(u)$ is
+nonempty and closed, and
+\begin{equation}\label{eq:Tcontraction}
+\ex\bigl(T(u),T(b)\bigr)\le q\|u-b\|\qquad\text{for all }u,b\in H .
+\end{equation}
+Hence $d_H(T(u),T(b))\le q\|u-b\|$. If $G$ has compact values, every fibre $T(u)$ is compact, and for every
+$w_0\in T(u_0)$ and $b\in H$ there is $w\in T(b)$ with $\|w-w_0\|\le q\|u_0-b\|$.
+\end{theorem}
+
+The plan of the proof is to start at a point $(u_0,w_0)$ of the transformed graph and look for a point over $b$ that is
+close to $w_0$. We minimize, over the transformed graph, a function that charges $k\|u-b\|$ for being away from the
+target fibre and roughly $\|w-w_0\|$ for moving away from $w_0$, with $k$ slightly larger than $q$. Lemma~\ref{lem:identity}
+shows that at a near-minimizer with $u\ne b$ one could still move downhill, so near-minimizers lie on the fibre over $b$,
+and comparing with the starting value gives the bound.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transform}]
+Fix $(u_0,w_0)$ with $w_0\in T(u_0)$, a target $b\in H$, a number $k>q$ and $\varepsilon>0$. The set
+$M=\gph G\subseteq H\times H$ is closed by (F1), hence complete. Define $J:M\to\R$ by
+\[
+J(x,y)=k\|u-b\|+\sqrt{\|w-w_0\|^2+\varepsilon^2},\qquad (u,w)=\Phi(x,y).
+\]
+It is continuous and bounded below by $\varepsilon$. Let $z_0=\Phi^{-1}(u_0,w_0)\in M$, so that
+$J(z_0)=k\|u_0-b\|+\varepsilon$.
+
+\emph{Step 1: the constants.} Put $\lambda=(1-q^2)(k^2-q^2)>0$ and $\Lambda=k+q^2+q(1+k)$, and choose
+$0<\eta<\lambda/\bigl(\Lambda\sqrt{1+q^2}\bigr)$. By (F4) there is $z=(x,y)\in M$ with $J(z)\le J(z_0)$ and
+$J(z')\ge J(z)-\eta\|z'-z\|$ for all $z'\in M$. Let $(u,w)=\Phi(x,y)$.
+
+\emph{Step 2: the point $z$ lies over $b$.} Suppose, to reach a contradiction, that $u\ne b$. Then $J$, viewed as a
+function on all of $H\times H$, is differentiable near $z$. Its partial gradients in the coordinates $(u,w)$ are
+\[
+\alpha=k\frac{u-b}{\|u-b\|},\qquad \beta=\frac{w-w_0}{\sqrt{\|w-w_0\|^2+\varepsilon^2}},
+\]
+with $\|\alpha\|=k$ and $\|\beta\|<1$. Since $u=x-y$ and $w=y-q^2x$, the chain rule gives the partial gradients in
+the coordinates $(x,y)$:
+\[
+\gamma_1=\nabla_xJ=\alpha-q^2\beta,\qquad \gamma_2=\nabla_yJ=\beta-\alpha .
+\]
+With $\upsilon=\alpha$ and $\xi=\beta$ in Lemma~\ref{lem:identity} we have $\omega=\alpha-q^2\beta=\gamma_1$ and
+$\mu=\beta-\alpha=\gamma_2$, so
+\begin{equation}\label{eq:gradients}
+\|\gamma_1\|^2-q^2\|\gamma_2\|^2=(1-q^2)\bigl(\|\alpha\|^2-q^2\|\beta\|^2\bigr)\ge(1-q^2)(k^2-q^2)=\lambda>0 .
+\end{equation}
+In particular $\gamma_1\ne0$. We now move the input in the direction $-\gamma_1$ and follow with an output. For small $h>0$ let
+$x_h=x-h\gamma_1/\|\gamma_1\|$. Since $d_H(G(x),G(x_h))\le qh$, there is $y_h\in G(x_h)$ with $\|y_h-y\|\le qh+h^2$. Write
+$z_h=(x_h,y_h)\in M$. By differentiability,
+\[
+J(z_h)-J(z)\le -h\|\gamma_1\|+\|\gamma_2\|(qh+h^2)+o(h)\qquad(h\downarrow0),
+\]
+and $\|z_h-z\|\le h\sqrt{1+(q+h)^2}$. The property of $z$ from Step~1 gives
+$J(z_h)-J(z)\ge-\eta h\sqrt{1+(q+h)^2}$. Dividing by $h$ and letting $h\downarrow0$,
+\[
+\|\gamma_1\|-q\|\gamma_2\|\le\eta\sqrt{1+q^2}.
+\]
+On the other hand $\|\gamma_1\|\le k+q^2$ and $\|\gamma_2\|\le 1+k$, so $\|\gamma_1\|+q\|\gamma_2\|\le\Lambda$, and \eqref{eq:gradients} gives
+$\|\gamma_1\|-q\|\gamma_2\|\ge \lambda/\Lambda$. Together, $\lambda/\Lambda\le\eta\sqrt{1+q^2}$, which contradicts the choice of $\eta$. Hence $u=b$.
+
+\emph{Step 3: the estimate.} Since $u=b$, the point $w$ lies in $T(b)$; in particular $T(b)$ is nonempty. From
+$J(z)\le J(z_0)$,
+\[
+\sqrt{\|w-w_0\|^2+\varepsilon^2}\le k\|u_0-b\|+\varepsilon,
+\qquad\text{so}\qquad \|w-w_0\|\le k\|u_0-b\|+\varepsilon .
+\]
+Letting $k\downarrow q$ and $\varepsilon\downarrow0$ gives $\dist(w_0,T(b))\le q\|u_0-b\|$, which is
+\eqref{eq:Tcontraction}. Each fibre is closed because $\Phi(\gph G)$ is closed.
+
+\emph{Step 4: compact values.} If $G$ has compact values, so does $u+G$, which is again a $q$-contraction on $H$. By
+(F3) its fixed set is compact, and by \eqref{eq:fibre} so is $T(u)$. A point at distance at most $q\|u_0-b\|$ from
+$w_0$ then exists, because the distance from a point to a compact set is attained.
+
+Steps 1--4 show that every point of $T(u_0)$ is within $q\|u_0-b\|$ of $T(b)$, with the distance attained for compact
+values, which is the theorem.
+\end{proof}
+
+We have shown that the transformed graph is the graph of a $q$-contraction, with attained matches when the values are
+compact. In finite dimension Step~1 can use an exact minimizer of $J$ (its sublevel sets are bounded and closed), and the
+argument then gives attained matches for closed values as well.
+
+\section{Fixed points near an observation}\label{sec:main}
+
+We now return to a map defined only on $C$ and prove Theorem~A. First we record what inequality~\eqref{eq:main},
+$\|p-y\|\le q\|p-v\|$, means geometrically.
+
+\begin{lemma}\label{lem:ball}
+Let $v,y,p\in H$. Then $\|p-y\|\le q\|p-v\|$ if and only if $p\in A(v,y)$, the closed ball with centre $(y-q^2v)/(1-q^2)$ and
+radius $q\|y-v\|/(1-q^2)$ defined in \eqref{eq:ball}. Equivalently,
+$\|(1-q^2)p-(y-q^2v)\|\le q\|y-v\|$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:identity} with $\xi=p-v$ and $\upsilon=p-y$. Then $\mu=\xi-\upsilon=y-v$ and
+$\omega=\upsilon-q^2\xi=(1-q^2)p-(y-q^2v)$, so $\|p-y\|\le q\|p-v\|$ holds exactly when
+$\|(1-q^2)p-(y-q^2v)\|\le q\|y-v\|$. Dividing by $1-q^2$ gives membership in $A(v,y)$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $C\subseteq H$ be nonempty, closed and convex, and let $F$ be a $q$-contraction from $C$ to nonempty compact
+subsets of $C$, with $0\le q<1$. For every $v\in C$ and $y\in F(v)$ there is $p\in\Fix F$ with $\|p-y\|\le q\|p-v\|$,
+that is, $p\in A(v,y)$.
+\end{theorem}
+
+The proof extends $F$ to all of $H$ by composing with the projection onto $C$, transforms the observation $(v,y)$ by
+$\Phi$, and uses Theorem~\ref{thm:transform} to move it to the fibre over $u=0$, which consists of fixed points.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Define $G(x)=F(P_Cx)$ for $x\in H$. Its values are nonempty and compact, and
+$d_H(G(x),G(z))\le q\|P_Cx-P_Cz\|\le q\|x-z\|$, so $G$ is a $q$-contraction on $H$. If $x\in G(x)$ then $x\in C$,
+since $G(x)\subseteq C$; hence $P_Cx=x$ and $x\in F(x)$. Conversely every fixed point of $F$ is fixed by $G$. Thus
+$\Fix G=\Fix F$.
+
+The observation $(v,y)$ lies in $\gph G$, and $\Phi(v,y)=(v-y,\,y-q^2v)$, so $w_0=y-q^2v\in T(v-y)$. By
+Theorem~\ref{thm:transform} with $u_0=v-y$ and $b=0$, there is $w\in T(0)$ with $\|w-w_0\|\le q\|v-y\|$. By
+\eqref{eq:fibre}, $w=(1-q^2)p$ for some $p\in\Fix G=\Fix F$, and the inequality reads
+$\|(1-q^2)p-(y-q^2v)\|\le q\|y-v\|$. By Lemma~\ref{lem:ball} this is $\|p-y\|\le q\|p-v\|$.
+\end{proof}
+
+So every value $y$ of $F$ at $v$ is matched by a fixed point $p$ that is at least as close to $y$ as $q\|p-v\|$; when
+$q=0$ all values of $F$ coincide and $p=y$.
+
+\begin{proposition}\label{prop:sharp}
+Let $v,y\in C$ and let $p\in C\cap A(v,y)$. There is a single-valued $q$-contraction $g:C\to C$ with $g(v)=y$ whose
+unique fixed point is $p$.
+\end{proposition}
+
+\begin{proof}
+If $p=y$ take $g\equiv y$. Otherwise let $\rho=\|p-y\|>0$ and put
+\[
+g(x)=y+(p-y)\min\Bigl\{\frac{q\|x-v\|}{\rho},1\Bigr\}.
+\]
+The function $x\mapsto\min\{q\|x-v\|/\rho,1\}$ is $(q/\rho)$-Lipschitz, so $g$ is $q$-Lipschitz. Its values lie on the
+segment from $y$ to $p$, which is contained in $C$ by convexity. At $x=v$ the minimum is $0$, so $g(v)=y$. By Lemma~\ref{lem:ball},
+$q\|p-v\|\ge\rho$, so the minimum equals $1$ at $x=p$ and $g(p)=p$. A $q$-contraction has at most one fixed point.
+\end{proof}
+
+We will call the map $g$ of this proof the \emph{segment contraction} from $(v,y)$ to $p$. Proposition~\ref{prop:sharp}
+shows that the set $C\cap A(v,y)$, the part of the ball of Theorem~\ref{thm:main} that lies in the domain, is the
+smallest region that the observation $(v,y)$ alone can guarantee.
+
+\section{The size of the fixed set}\label{sec:consequences}
+
+We now use Theorem~\ref{thm:main} at a fixed point $a$. The first consequence bounds how far the fixed set reaches
+from $a$, the second bounds its diameter, and the third compares the fixed sets of translated maps.
+
+\begin{corollary}\label{cor:radius}
+Under the hypotheses of Theorem~\ref{thm:main}, let $a\in\Fix F$ and $y\in F(a)$. There is $p\in\Fix F$ with
+\[
+\|p-a\|\ge\frac{\|y-a\|}{1+q}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take $p$ from Theorem~\ref{thm:main} with $v=a$. By the triangle inequality,
+$\|y-a\|\le\|y-p\|+\|p-a\|\le(1+q)\|p-a\|$.
+\end{proof}
+
+\begin{example}\label{ex:radius}
+The constant $1/(1+q)$ in Corollary~\ref{cor:radius} is attained. Saint Raymond's map $F(x)=[-qx-1,-qx+1]$ on $\R$
+\cite[p.~565]{SR94} has convex values and attains it: its fixed set is $[-1/(1+q),1/(1+q)]$, and $F(0)=[-1,1]$. A nonconvex example: on $C=[0,1+q]\subseteq\R$ let
+$F(x)=\{0,\ 1+q-qx\}$. Both branches are $q$-Lipschitz and map $C$ into $C$, so $F$ is a $q$-contraction with compact
+values. Its fixed points are $0$ and the solution of $x=1+q-qx$, namely $x=1$; so $\Fix F=\{0,1\}$. At $a=0$ the value
+$y=1+q$ lies in $F(0)$, and the farthest fixed point is at distance $1=\|y-a\|/(1+q)$.
+\end{example}
+
+\begin{corollary}\label{cor:diam}
+Under the hypotheses of Theorem~\ref{thm:main}, if $a\in\Fix F$ then
+\[
+\diam\Fix F\ge\frac{\diam F(a)}{1+2q}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $y,z\in F(a)$. Theorem~\ref{thm:main} with $v=a$ gives fixed points $p,p'$ with $\|p-y\|\le q\|p-a\|$ and
+$\|p'-z\|\le q\|p'-a\|$. Since $a,p,p'\in\Fix F$, each of $\|p-a\|$, $\|p'-a\|$, $\|p-p'\|$ is at most $D=\diam\Fix F$, so
+\[
+\|y-z\|\le\|y-p\|+\|p-p'\|+\|p'-z\|\le qD+D+qD=(1+2q)D .
+\]
+Taking the supremum over $y,z\in F(a)$ proves the claim.
+\end{proof}
+
+\begin{example}\label{ex:triangle}
+In dimension at least two the constant $1/(1+2q)$ is attained. Work in a plane in $H$, let $a,p,p'$ be the vertices of an
+equilateral triangle with side $1$, put $h=p-p'$, and let $y=p+qh$ and $z=p'-qh$. Let $C$ be the convex hull of
+$a,p,p',y,z$. Let $g_1$ be the segment contraction from $(a,y)$ to $p$ and $g_2$ the segment contraction
+from $(a,z)$ to $p'$ (Proposition~\ref{prop:sharp}; here $\|p-y\|=q=q\|p-a\|$ and $\|p'-z\|=q\|p'-a\|$, so
+$p\in A(a,y)$ and $p'\in A(a,z)$). Define
+\[
+F(x)=\{a,\ g_1(x),\ g_2(x)\},\qquad x\in C .
+\]
+A finite union of $q$-Lipschitz single-valued maps is a $q$-contraction for the Hausdorff distance, since each point of
+$F(x)$ can be matched with the value of the same branch at $x'$. A point $x$ is fixed exactly when it is fixed by one of
+the branches: by the constant $a$, by $g_1$, or by $g_2$; so $\Fix F=\{a,p,p'\}$ and $\diam\Fix F=1$. On the other
+hand $\|y-z\|=\|h+2qh\|=1+2q$, while $\|y-a\|^2=\|(p-a)+q(p-p')\|^2=1+q+q^2$ (the angle between $p-a$ and $p-p'$ is
+$60^\circ$), and the same holds for $\|z-a\|$; hence $\diam F(a)=1+2q$.
+\end{example}
+
+\begin{corollary}\label{cor:line}
+If $H=\R$, under the hypotheses of Theorem~\ref{thm:main} and with $a\in\Fix F$,
+\[
+\diam\Fix F\ge\frac{\diam F(a)}{1+q},
+\]
+and this constant is attained.
+\end{corollary}
+
+\begin{proof}
+Translate so that $a=0$. For $y\in F(0)$ with $y>0$, the ball $A(0,y)$ is the interval $[y/(1+q),\,y/(1-q)]$, and for
+$y<0$ it is $[y/(1-q),\,y/(1+q)]$. Let $y<z$ be points of $F(0)$. If $y<0<z$, Theorem~\ref{thm:main} gives fixed points
+$p\le y/(1+q)$ and $p'\ge z/(1+q)$, so $\diam\Fix F\ge p'-p\ge(z-y)/(1+q)$. If $0\le y<z$, a fixed point $p'\ge z/(1+q)$
+exists and $0$ is fixed, so $\diam\Fix F\ge z/(1+q)\ge(z-y)/(1+q)$; the case $y<z\le0$ is symmetric. The nonconvex map of Example~\ref{ex:radius}
+has $\diam F(0)=1+q$ and $\diam\Fix F=1$.
+\end{proof}
+
+Corollaries~\ref{cor:diam} and~\ref{cor:line} improve Saint Raymond's diameter bound
+$\tfrac{1-q}{2}\diam F(a)$ \cite[Theorem~8]{SR94} in Hilbert space. The gap between the line and the plane comes from
+the room needed to place two fixed points on opposite sides of $a$ that are far from each other but close to $a$.
+
+The last consequence is a centred Lipschitz estimate for the fixed sets of translates of a single map.
+
+\begin{corollary}\label{cor:translate}
+Let $G$ be a $q$-contraction from $H$ to nonempty compact subsets of $H$, and for $b\in H$ let
+$S(b)=\Fix(b+G)$. Then for all $b,d\in H$,
+\[
+d_H\Bigl(S(b)-\frac{b}{1-q^2},\ S(d)-\frac{d}{1-q^2}\Bigr)\le\frac{q}{1-q^2}\|b-d\|,
+\qquad
+\frac{\|b-d\|}{1+q}\le d_H\bigl(S(b),S(d)\bigr)\le\frac{\|b-d\|}{1-q}.
+\]
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:fibre}, $S(b)-b/(1-q^2)=T(b)/(1-q^2)$, so the first inequality is Theorem~\ref{thm:transform} divided
+by $1-q^2$. For the second, write $\delta=\|b-d\|/(1-q^2)$. A translate of a nonempty compact set $E$ by a vector $t$
+is at Hausdorff distance exactly $\|t\|$ from $E$. Indeed, every point moves by $\|t\|$, so the distance is at most
+$\|t\|$; for $t\ne0$ let $e=t/\|t\|$ and let $x_0\in E$ maximize $\langle x_0,e\rangle$; every point of $E$ has component
+along $e$ at most $\langle x_0,e\rangle$, while $x_0+t$ has component $\langle x_0,e\rangle+\|t\|$, so $\dist(x_0+t,E)\ge\|t\|$. The triangle inequality for $d_H$ then gives
+$d_H(S(b),S(d))\le\delta+q\delta=\|b-d\|/(1-q)$ and $d_H(S(b),S(d))\ge\delta-q\delta=\|b-d\|/(1+q)$.
+\end{proof}
+
+The values of the two maps $b+G$ and $d+G$ are at Hausdorff distance $\|b-d\|$, so the upper bound
+$\|b-d\|/(1-q)$ has the form of a bound on how the fixed set moves when the map moves; here it comes out of the
+centred estimate. The maps $G(x)=\{qx\}$ and $G(x)=\{-qx\}$ on $\R$, with fixed sets
+$S(b)=\{b/(1-q)\}$ and $\{b/(1+q)\}$, attain the upper and the lower bound respectively.
+
+\section{Closed values}\label{sec:closed}
+
+When the values of $F$ are closed but not compact, Theorem~\ref{thm:transform} still gives
+$\dist(w_0,T(0))\le q\|v-y\|$, but the infimum need not be attained. This section shows that the radial bound survives
+while the ball of Theorem~\ref{thm:main} can be missed.
+
+\begin{theorem}\label{thm:closed}
+Let $C\subseteq H$ be nonempty, closed and convex, and let $F$ be a $q$-contraction from $C$ to nonempty closed
+subsets of $C$, with $0\le q<1$. For every $v\in C$
+and $y\in F(v)$, $\inf_{p\in\Fix F}\dist\bigl(p,A(v,y)\bigr)=0$. If moreover $v=a\in\Fix F$, there is $p\in\Fix F$ with
+$\|p-a\|\ge\|y-a\|/(1+q)$.
+\end{theorem}
+
+\begin{proof}
+The first statement follows from the proof of Theorem~\ref{thm:main}, with Theorem~\ref{thm:transform} giving fixed
+points $p_n$ with $\|(1-q^2)p_n-(y-q^2v)\|\le q\|y-v\|+1/n$; such a $p_n$ is within
+$1/\bigl(n(1-q^2)\bigr)$ of $A(v,y)$.
+
+For the second, translate so that $a=0$, and let $y\ne0$ (if $y=0$ take $p=a$). Put $c=y/(1-q^2)$ and
+$R=q\|y\|/(1-q^2)$, so $A(0,y)=\overline{B}(c,R)$, and $m=\|c\|-R=\|y\|/(1+q)$, the distance from $0$ to this ball.
+Choose fixed points $p_n$ and points $z_n\in\overline{B}(c,R)$ with $\|p_n-z_n\|\to0$. If some $\|p_n\|\ge m$ we are
+done. Otherwise $\|p_n\|<m$ for all $n$, so $\limsup\|z_n\|\le m$. Let $z_*=(m/\|c\|)c$ be the point of the ball nearest
+to $0$. Since the ball is convex and $z_*$ is its nearest point to $0$, $\langle z_*,z-z_*\rangle\ge0$ for every $z$ in
+the ball, and therefore
+\[
+\|z\|^2=\|z_*\|^2+2\langle z_*,z-z_*\rangle+\|z-z_*\|^2\ge m^2+\|z-z_*\|^2 .
+\]
+Applied to $z_n$ this gives $\|z_n-z_*\|\to0$, hence $p_n\to z_*$. The graph of $F$ is closed (F1), so
+$z_*\in\Fix F$, and $\|z_*\|=m$.
+\end{proof}
+
+\begin{example}\label{ex:l2}
+For closed bounded values the ball $A(v,y)$ may contain no fixed point. Let $H=\ell_2$ with orthonormal vectors
+$e_0,e_1,e_2,\dots$, fix $0<q<1$, and for $n\ge1$ let $t_n=1+1/n$,
+\[
+y_n=t_ne_0,\qquad p_n=\frac{t_n}{1-q^2}\,(e_0+qe_n).
+\]
+Then $p_n-y_n=\frac{t_nq}{1-q^2}(qe_0+e_n)$, so $\rho_n=\|p_n-y_n\|=\frac{t_nq\sqrt{1+q^2}}{1-q^2}=q\|p_n\|$, and
+$p_n\in A(0,y_n)$. Let $g_n$ be the segment contraction from $(0,y_n)$ to $p_n$, and set
+\[
+F(x)=\overline{\{g_n(x):n\ge1\}}
+\]
+on the closed ball $C$ centred at $0$ with radius $2\sqrt{1+q^2}/(1-q^2)+2$, which contains every segment $[y_n,p_n]$.
+Since $\|g_n(x)-g_n(x')\|\le q\|x-x'\|$ for every $n$, matching branch with branch shows that $F$ is a
+$q$-contraction; its values are closed and bounded.
+
+At $x=0$ we have $g_n(0)=y_n\to e_0$, so $F(0)=\{t_ne_0:n\ge1\}\cup\{e_0\}$, which is compact and does not contain $0$.
+Take the observation $y=e_0\in F(0)$. For $x\ne0$ the $e_n$-coordinate of $g_n(x)$ is
+\[
+\frac{q\,t_n}{1-q^2}\min\Bigl\{\frac{q\|x\|}{\rho_n},1\Bigr\}=\frac{\min\{q\|x\|,\rho_n\}}{\sqrt{1+q^2}},
+\]
+which is at least $\min\{q\|x\|,\rho_1/2\}/\sqrt{1+q^2}>0$ for every $n$ (as $\rho_n\ge \rho_1/2$), while the $e_m$-coordinate of
+$g_n(x)$ is $0$ for $m\ge1$, $m\ne n$. So distinct branch values at $x$ are separated by a fixed positive distance, the
+closure adds nothing, and $x\in F(x)$ holds only if $x=g_n(x)$ for some $n$, that is $x=p_n$. Hence
+$\Fix F=\{p_n:n\ge1\}$. But
+\[
+\|(1-q^2)p_n-y\|^2=\|(t_n-1)e_0+t_nqe_n\|^2=(t_n-1)^2+t_n^2q^2>q^2=q^2\|y-0\|^2,
+\]
+so by Lemma~\ref{lem:ball} no fixed point lies in $A(0,y)$, although the distance from $p_n$ to that ball tends to $0$.
+\end{example}
+
+In this example the value $F(0)$ at the observation is compact; what fails is compactness of the other values.
+Theorem~\ref{thm:main} therefore needs compact values everywhere, not only at the observed input.
+
+\section{A path from an observation to a fixed point}\label{sec:path}
+
+The fixed point of Theorem~\ref{thm:main} can be reached from the observation without leaving the graph. We first
+show how to follow a Lipschitz family of compact sets along an interval; the proof is included for completeness.
+
+\begin{lemma}\label{lem:selection}
+Let $K$ map $[0,1]$ to nonempty compact subsets of $H$ with $d_H(K(s),K(t))\le L|s-t|$. For every $s_0\in K(0)$ there is
+an $L$-Lipschitz map $\sigma:[0,1]\to H$ with $\sigma(0)=s_0$ and $\sigma(t)\in K(t)$ for all $t$.
+\end{lemma}
+
+The idea is to step from fibre to fibre along finer and finer grids, join the steps by segments, and take a limit with
+the Arzel\`a--Ascoli theorem.
+
+\begin{proof}[Proof of Lemma~\ref{lem:selection}]
+The union $U=\bigcup_tK(t)$ is compact: a sequence $s_j\in K(t_j)$ has a subsequence with $t_j\to t$, and points
+$s_j'\in K(t)$ with $\|s_j-s_j'\|\le L|t_j-t|$ have a convergent subsequence in the compact set $K(t)$. The set $V$ of
+points $\theta s+(1-\theta)s'$ with $s,s'\in U$ and $\theta\in[0,1]$ is compact as a continuous image of
+$U\times U\times[0,1]$.
+
+For $m\ge1$ let $t_j=j2^{-m}$. Starting from $s_0$, choose $s_{j+1}\in K(t_{j+1})$ nearest to $s_j$; then
+$\|s_{j+1}-s_j\|\le L2^{-m}$. Let $\sigma_m$ be the piecewise linear map with $\sigma_m(t_j)=s_j$. It is $L$-Lipschitz,
+takes values in $V$, and for $t\in[t_j,t_{j+1}]$ satisfies
+$\dist(\sigma_m(t),K(t))\le\|\sigma_m(t)-s_j\|+\dist(s_j,K(t))\le 2L2^{-m}$. By the Arzel\`a--Ascoli theorem a
+subsequence of $(\sigma_m)$ converges uniformly to an $L$-Lipschitz map $\sigma$ with $\sigma(0)=s_0$ and
+$\dist(\sigma(t),K(t))=0$, so $\sigma(t)\in K(t)$.
+\end{proof}
+
+\begin{theorem}\label{thm:path}
+Under the hypotheses of Theorem~\ref{thm:main}, for every $v\in C$ and $y\in F(v)$ there is a continuous map
+$t\mapsto(x(t),Y(t))$ from $[0,1]$ to $\gph F$ with $(x(0),Y(0))=(v,y)$ and $x(1)=Y(1)=p$ for a fixed point
+$p\in A(v,y)$.
+\end{theorem}
+
+\begin{proof}
+Let $G(x)=F(P_Cx)$ as in the proof of Theorem~\ref{thm:main} and $T$ its transformed relation. Put $u(t)=(1-t)(v-y)$.
+By Theorem~\ref{thm:transform} the fibres $T(u(t))$ are compact and $d_H(T(u(s)),T(u(t)))\le q\|v-y\|\,|s-t|$.
+Lemma~\ref{lem:selection} gives a continuous $w(t)\in T(u(t))$ with $w(0)=y-q^2v$ and
+$\|w(s)-w(t)\|\le q\|u(s)-u(t)\|$. Let $(\tilde x(t),Y(t))=\Phi^{-1}(u(t),w(t))$; this point lies in $\gph G$, so
+$Y(t)\in G(\tilde x(t))=F(P_C\tilde x(t))$, and $x(t)=P_C\tilde x(t)$ defines a continuous path in $\gph F$. At $t=0$ it
+is $(v,y)$. At $t=1$, $u=0$, so $\tilde x(1)=Y(1)=p$ is a fixed point, $x(1)=p$, and
+$\|(1-q^2)p-(y-q^2v)\|=\|w(1)-w(0)\|\le q\|v-y\|$, which is $p\in A(v,y)$ by Lemma~\ref{lem:ball}.
+\end{proof}
+
+Along the path the outputs also move at most $q$ times as fast as the unprojected inputs: Lemma~\ref{lem:identity}
+applied to $\|\Delta w\|\le q\|\Delta u\|$ gives $\|Y(s)-Y(t)\|\le q\|\tilde x(s)-\tilde x(t)\|$.
+
+\section{Summary and open questions}\label{sec:open}
+
+In a Hilbert space, a set-valued contraction with compact values has, for every observation $(v,y)$, a fixed point in
+the ball $A(v,y)$, and that ball cannot be made smaller. The reason is that the linear map $\Phi$ turns the graph of a
+$q$-contraction into the graph of another $q$-contraction, and the fibre over $u=0$ is the fixed set. At a fixed point
+the theorem gives the sharp radius constant $1/(1+q)$ and the sharp planar diameter constant $1/(1+2q)$. For closed
+values the radius bound survives and the ball does not.
+
+The method depends on the identity of Lemma~\ref{lem:identity}, which is special to inner-product spaces. Already for
+linear maps of the $\ell_1$ plane the graph transformation can increase the contraction constant: for
+$g(s,t)=(qt,0)$, which has $\ell_1$ operator norm $q$, the transformed map is $(g-q^2I)(I-g)^{-1}=(1-q^2)g-q^2I$,
+whose $\ell_1$ operator norm is $q+q^2-q^3>q$. Inequality~\eqref{eq:main}, $\|p-y\|\le q\|p-v\|$, itself is trivial for single-valued maps in
+any normed space, so this shows only that the proof does not extend. For set-valued contractions with compact
+nonconvex values, the best radius constant valid in every Banach space is open: Saint Raymond's Theorem~7 gives $1-q$
+\cite{SR94}, and his example on the real line, Example~\ref{ex:radius}, shows that no constant above $1/(1+q)$ is
+possible. The same is true of the best diameter constant valid in every Banach space, which lies between Saint
+Raymond's $(1-q)/2$ \cite[Theorem~8]{SR94} and the value $1/(1+2q)$ attained in the Euclidean plane in
+Example~\ref{ex:triangle}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work.
+For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 Codex agents (OpenAI, GPT-6.2) proposed the transformation of Lemma~\ref{lem:identity} and
+Theorem~\ref{thm:transform}, Theorem~\ref{thm:main} and the bounds of Section~\ref{sec:consequences}, with proofs.
+Claude Opus~5.5 (Anthropic), working in Claude Code, checked the proofs and wrote the paper, and a second Claude agent
+refereed the manuscript. The author directed the work and is responsible for the content of the paper and for
+decisions concerning its dissemination.
+
+The fixed point theorem for set-valued contractions is due to Nadler~\cite{Nadler} and Covitz and
+Nadler~\cite{CovitzNadler}; the bounds on the size of the fixed set that this paper extends are due to Saint
+Raymond~\cite{SR91,SR94} and to Arutyunov and Gel'man~\cite{AG15}; the proof of Theorem~\ref{thm:transform} uses
+Ekeland's variational principle~\cite{Ekeland}. These results are theirs.
+
+\section*{Data availability}
+No data or code were generated or analysed in this work.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and, in parentheses, the place where it is defined.
+
+\smallskip
+\begin{longtable}{p{0.28\textwidth}p{0.64\textwidth}}
+\toprule
+Symbol & Meaning (where defined)\\ \midrule
+\endhead
+$H$ & real Hilbert space, inner product $\langle\cdot,\cdot\rangle$, norm $\|\cdot\|$ (Section~\ref{sec:prelim})\\
+$q$ & contraction constant, $0\le q<1$ (Section~\ref{sec:prelim})\\
+$C$ & nonempty closed convex subset of $H$, the domain of $F$ (Section~\ref{sec:prelim})\\
+$P_C$ & nearest-point projection onto $C$ (Section~\ref{sec:prelim})\\
+$X$ & a subset of $H$ on which a set-valued map is defined (Definition~\ref{def:contraction})\\
+$F$ & set-valued $q$-contraction on $C$ (Definition~\ref{def:contraction})\\
+$G$ & set-valued $q$-contraction on all of $H$; in proofs $G(x)=F(P_Cx)$ (proof of Theorem~\ref{thm:main})\\
+$\Fix F$ & fixed set $\{x:x\in F(x)\}$ (Definition~\ref{def:contraction})\\
+$\gph F$ & graph $\{(x,y):y\in F(x)\}$ (Definition~\ref{def:contraction})\\
+$(v,y)$ & an observation, $y\in F(v)$ (Definition~\ref{def:contraction})\\
+$p,p'$ & fixed points (Theorem~\ref{thm:main}, Corollary~\ref{cor:diam})\\
+$a$ & a fixed point at which the size of $\Fix F$ is measured (Section~\ref{sec:consequences})\\
+$\overline{B}(c,R)$ & closed ball with centre $c$ and radius $R$ (Section~\ref{sec:prelim})\\
+$A(v,y)$ & the ball $\overline{B}\bigl((y-q^2v)/(1-q^2),\,q\|y-v\|/(1-q^2)\bigr)$, equation \eqref{eq:ball}\\
+$\dist(x,S)$ & distance from a point to a set (Section~\ref{sec:prelim})\\
+$\diam S$ & diameter of a set (Section~\ref{sec:prelim})\\
+$\ex(S,T)$ & excess of $S$ over $T$ (Definition~\ref{def:hausdorff})\\
+$d_H$ & Hausdorff distance (Definition~\ref{def:hausdorff})\\
+$\Delta x,\Delta y$; $\Delta u,\Delta w$ & differences of the coordinates of two points of a graph, before and after $\Phi$ (Section~\ref{sec:transform})\\
+$I$ & the identity map (Section~\ref{sec:open})\\
+$\Phi$ & graph transformation $(x,y)\mapsto(x-y,\,y-q^2x)$ (Definition~\ref{def:transform})\\
+$(u,w)$ & transformed coordinates, $u=x-y$, $w=y-q^2x$\\
+$T(u)$ & transformed relation, fibre of $\Phi(\gph G)$ over $u$, equation \eqref{eq:fibre}\\
+$J,k,\varepsilon,\eta$ & penalty function and its parameters in the proof of Theorem~\ref{thm:transform}\\
+$\lambda,\Lambda$ & constants in Step~1 of that proof\\
+$(u_0,w_0)$; $b$; $z_0$ & a point of $\Phi(\gph G)$, the target fibre, and $\Phi^{-1}(u_0,w_0)$, in the same proof ($b$ is a translation vector in Corollary~\ref{cor:translate})\\
+$\alpha,\beta$; $\gamma_1,\gamma_2$ & gradients of $J$ in the coordinates $(u,w)$ and $(x,y)$, equation~\eqref{eq:gradients}\\
+$S(b)$ & fixed set of the translate $b+G$ (Corollary~\ref{cor:translate})\\
+$g$, $g_n$, $g_1,g_2$ & segment contractions (Proposition~\ref{prop:sharp}), $\rho=\|p-y\|$ in its proof\\
+$e_0,e_1,\dots$; $t_n,y_n,p_n,\rho_n$ & data of Example~\ref{ex:l2}\\
+$K(t)$, $\sigma$, $L$ & compact-valued family on $[0,1]$, its Lipschitz selection, and the Lipschitz constant (Lemma~\ref{lem:selection})\\
+$U$, $V$, $\theta$ & the union of the sets $K(t)$, the union of the segments joining its points, and the parameter along a segment, in the proof of Lemma~\ref{lem:selection}; there also $t_j=j2^{-m}$, the chosen points $s_j\in K(t_j)$ and the piecewise linear maps $\sigma_m$\\
+$f$ & a single-valued contraction (Section~\ref{sec:intro})\\
+$\xi,\upsilon$; $\mu,\omega$ & vectors in $H$ and their images under $\Phi$ (Lemma~\ref{lem:identity})\\
+$M$ & the graph of $G$, as a complete metric space, in the proof of Theorem~\ref{thm:transform}\\
+$h$ & step length in that proof; also $p-p'$ in Example~\ref{ex:triangle}\\
+$D$ & $\diam\Fix F$ in the proof of Corollary~\ref{cor:diam}\\
+$b,d$; $\delta$ & translation vectors and $\|b-d\|/(1-q^2)$ (Corollary~\ref{cor:translate})\\
+$E$, $e$, $x_0$ & a compact set, a unit vector, and a point of $E$ maximizing $\langle\cdot,e\rangle$, in the proof of Corollary~\ref{cor:translate}\\
+$m$, $z_*$; $c$, $R$; $p_n$, $z_n$ & in the proof of Theorem~\ref{thm:closed}: the distance from $a$ to $A(a,y)$ and the nearest point, the centre and radius of that ball, and fixed points with nearby points of the ball ($m$ is the grid level in the proof of Lemma~\ref{lem:selection}, $p_n$ the fixed points of Example~\ref{ex:l2})\\
+$(x(t),Y(t))$ & path in the graph of $F$ (Theorem~\ref{thm:path}); in its proof $\tilde x(t)$ is the point of $H$ with $x(t)=P_C\tilde x(t)$\\ \bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+
+\bibitem{AG15}
+A.~V. Arutyunov and B.~D. Gel'man, On the structure of the set of coincidence points, \emph{Sb. Math.} \textbf{206}
+(2015), 370--388, \url{https://doi.org/10.1070/SM2015v206n03ABEH004462}.
+
+\bibitem{BauschkeCombettes}
+H.~H. Bauschke and P.~L. Combettes, \emph{Convex Analysis and Monotone Operator Theory in Hilbert Spaces}, 2nd ed.,
+CMS Books in Mathematics, Springer, Cham, 2017.
+
+\bibitem{CovitzNadler}
+H.~Covitz and S.~B. Nadler, Jr., Multi-valued contraction mappings in generalized metric spaces, \emph{Israel J. Math.}
+\textbf{8} (1970), 5--11, \url{https://doi.org/10.1007/BF02771543}.
+
+\bibitem{Ekeland}
+I.~Ekeland, On the variational principle, \emph{J. Math. Anal. Appl.} \textbf{47} (1974), 324--353, \url{https://doi.org/10.1016/0022-247X(74)90025-0}.
+
+\bibitem{Lim}
+T.-C. Lim, On fixed point stability for set-valued contractive mappings with applications to generalized differential
+equations, \emph{J. Math. Anal. Appl.} \textbf{110} (1985), 436--441, \url{https://doi.org/10.1016/0022-247X(85)90306-3}.
+
+\bibitem{Markin}
+J.~T. Markin, Continuous dependence of fixed point sets, \emph{Proc. Amer. Math. Soc.} \textbf{38} (1973), 545--547,
+\url{https://doi.org/10.1090/S0002-9939-1973-0313897-4}.
+
+\bibitem{Nadler}
+S.~B. Nadler, Jr., Multi-valued contraction mappings, \emph{Pacific J. Math.} \textbf{30} (1969), 475--488, \url{https://doi.org/10.2140/pjm.1969.30.475}.
+
+\bibitem{Ricceri}
+B.~Ricceri, Une propri\'et\'e topologique de l'ensemble des points fixes d'une contraction multivoque \`a valeurs
+convexes, \emph{Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur. (8)} \textbf{81} (1987), 283--286.
+
+\bibitem{SR91}
+J.~Saint Raymond, Points fixes des contractions multivoques, in: M.~A. Th\'era and J.-B. Baillon (eds.), \emph{Fixed
+point theory and applications (Marseille, 1989)}, Pitman Res. Notes Math. Ser. \textbf{252}, Longman Sci. Tech.,
+Harlow, 1991, 359--375. Zbl 0757.47029.
+
+\bibitem{SR94}
+J.~Saint Raymond, Multivalued contractions, \emph{Set-Valued Anal.} \textbf{2} (1994), 559--571,
+\url{https://doi.org/10.1007/BF01033072}.
+
+\bibitem{SR19}
+J.~Saint Raymond, Fixed points for non-expansive set-valued mappings, \emph{Le Matematiche} \textbf{74} (2019),
+321--336.
+
+\bibitem{SR22}
+J.~Saint Raymond, Addendum to the paper: Fixed points for non-expansive set-valued mappings, \emph{Le Matematiche}
+\textbf{77} (2022), 441--448, \url{https://doi.org/10.4418/2022.77.2.10}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
