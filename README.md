@@ -1,5 +1,7 @@
 # Fixed points of set-valued contractions near an observed value
 
+Zenodo: [doi:10.5281/zenodo.24645922](https://doi.org/10.5281/zenodo.24645922) (all versions).
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 Let F be a set-valued contraction with constant q < 1 and compact values on a closed convex subset of a Hilbert space.
